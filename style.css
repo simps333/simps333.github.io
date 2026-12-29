@@ -84,3 +84,12 @@ dialog::backdrop{background:#000d}
  .booking .row .col{margin:0}
 }
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+body{font-weight:var(--body-font-font-weight)}
+.logo{font-size:clamp(25px,3.0222vw,45px);line-height:var(--site-title-font-line-height)}
+#viewer{overflow:auto;background:#0c0c0c;max-height:98dvh}
+#viewer::backdrop{background:#000e}
+#viewer:has(p) img{max-height:calc(96dvh - 115px)}
+#viewer div{max-width:76ch;line-height:1.4;margin:auto}
+#viewer p{margin:4px 0 6px;font-size:16px;white-space:pre-line}
+.extra{max-width:1080px;padding:3.3vw max(2vw,20px)}
+@media(max-width:1030px){.logo{font-size:clamp(16px,4.2vw,33px)}}

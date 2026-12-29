@@ -17,3 +17,20 @@
 .tools button:hover,.panel button:hover,.add:hover{box-shadow:inset 0 0 0 1px #aaa}
 .add{display:block;margin:16px auto}
 @media(max-width:740px){.tools{gap:1px;padding:6px}.tools button{font-size:13px;padding:7px 9px}.tools .state{font-size:13px}.tools strong{display:none}}
+.panel textarea{width:100%;padding:9px;resize:vertical;border:1px solid #bbb;border-radius:5px;font:inherit}
+.panel:has(.wide){width:min(820px,96vw)}
+.panel .wide{margin:0}
+.panel .wide .ql-editor{min-height:220px;max-height:46vh;font:17px/1.5 var(--body);color:#222}
+.panel .wide .ql-editor a{color:#b30000}
+.panel .wide .ql-toolbar button{padding:3px 5px;margin:0}
+.panel .wide .ql-editor li{text-align:inherit}
+.sort-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));max-height:54vh;overflow:auto;gap:12px;margin:16px 0}
+.sort-card{border:1px solid #ccc;text-align:center;border-radius:6px;overflow:hidden}
+.sort-card img{width:100%;aspect-ratio:1;object-fit:cover;cursor:grab}
+.sort-card span{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:6px 4px}
+.sort-card button{padding:4px 15px;margin:2px 2px 8px}
+.moving{opacity:.3}
+.editing .format{font:500 13px system-ui;background:#f4f5f6;border:1px solid #d5d9e2;color:#262728;padding:6px 11px;border-radius:5px;margin-bottom:12px}
+.editing .format+.rich{margin-top:0}.editing .add{display:inline-block;margin:12px 8px 10px 0}
+.extra-tools{text-align:center;background:#f5f5f5;padding:15px}
+.editing .extra{outline:1px dashed #777;outline-offset:-5px}

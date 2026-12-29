@@ -1,3 +1,4 @@
+import {bios} from '/original.js';
 const service='https://script.google.com/macros/s/AKfycbw2xj36M3keEnUTwHtgxgbeu-Z878rtFiey88hyT6Xl-2c8S2HN0mol_BqxSME6XlQgdw/exec';
 const $=s=>document.querySelector(s), main=$('#page');
 const slug=location.pathname.replace(/^\/|\/$/g,'').replace(/\.html$/,'')||'index';
@@ -14,6 +15,9 @@ function clean(html){
   let x=el(n.localName);
   if(n.nodeName==='A'&&n.getAttribute('href')){x.href=url(n.getAttribute('href'));if(n.target==='_blank'){x.target='_blank';x.rel='noopener noreferrer'}}
   if(n.style.textAlign)x.style.textAlign=n.style.textAlign;
+  for(const a of ['center','right','justify'])if(n.classList.contains('ql-align-'+a))x.style.textAlign=a;
+  if(n.nodeName==='LI'&&n.getAttribute('data-list')==='bullet')x.style.listStyleType='disc';
+  if(n.style.listStyleType==='disc')x.style.listStyleType='disc';
   if(n.style.textDecoration.includes('underline'))x.style.textDecoration='underline';
   x.append(...Array.from(n.childNodes,clone));return x
  }
@@ -28,7 +32,9 @@ async function api(payload){
 $('#menu').onclick=e=>{let b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');b.textContent=b.textContent==='Menu'?'Close':'Menu'};
 document.querySelectorAll('nav a').forEach(a=>{let target=a.pathname.slice(1)||'index';if(target===page||target==='past-shows'&&/^(past-shows-|spr-|fall-|win-)/.test(page))a.setAttribute('aria-current','page')});
 const viewer=$('#viewer');
-function zoom(img){let full=viewer.querySelector('img');full.src=img.src;full.alt=img.alt;viewer.querySelector('div').textContent=img.closest('.grid')?.contains(img)?img.alt:'';viewer.showModal()}
+function zoom(img){let full=viewer.querySelector('img');full.src=img.src;full.alt=img.alt;const note=viewer.querySelector('div');note.replaceChildren();
+ if(img.closest('.grid')){note.append(el('strong','',img.alt));if(img.dataset.bio)note.append(el('p','',img.dataset.bio))}
+ viewer.showModal()}
 viewer.onclick=()=>viewer.close();
 function booking(){
  const form=el('form','booking'), fields=['First Name','Last Name','Email Address','What is your event? Will this be a performance or workshop?','Range of Dates and Times','Location','Estimate of how many attendees','Any other details, questions, or concerns?'];
@@ -52,7 +58,7 @@ function display(b,id){
  if(reel){d.className='reel';d.append(rack)}
  let list=b.images;
  if(type==='grid'||type==='strip'){d.dataset.collection=id;d.dataset.kind=type;list=edits[id+'-list']||list}
- list.forEach(([src,alt,dims,href],i)=>{
+ list.forEach(([src,alt,dims,href,bio],i)=>{
   const key=id+'-img'+i, change=edits[key]||{},img=el('img');
   img.dataset.img=key;img.alt=change.alt??alt??'';img.decoding='async';
   img.loading=i<2&&type==='strip'?'eager':'lazy';
@@ -62,7 +68,8 @@ function display(b,id){
   img.src=imageURL(change.url)|| (photos[src]?'/'+photos[src]:imageURL(src));
   if(type==='instagram'){let a=el('a');a.href=url(href||b.url);a.append(img);rack.append(a)}
   else if(type==='season'){let a=el('a','season '+b.side);a.href=url(b.url);let note=el('div','',edits[key+'-title']??b.title),year=el('span','',note.textContent);year.dataset.plain=key+'-title';note.replaceChildren(year,el('b','','See more'));a.append(img,note);d=a}
-  else if(type==='grid'){let card=el('button');card.type='button';card.append(img,el('span','',img.alt));card.onclick=()=>zoom(img);rack.append(card)}
+  else if(type==='grid'){img.dataset.bio=bio??bios[photos[src]||src.replace(/^\//,'')]??'';
+  let card=el('button');card.type='button';card.append(img,el('span','',img.alt));card.onclick=()=>zoom(img);rack.append(card)}
   else if(reel){img.onclick=()=>zoom(img);rack.append(img)}
   else{let box=el(b.url?'a':'button','photo');if(b.url){box.href=url(b.url);box.setAttribute('aria-label',img.alt||b.url.replaceAll('-',' ').slice(1))}else{box.setAttribute('aria-label',img.alt||'View full size');box.onclick=()=>zoom(img)}box.append(img);rack.append(box)}
  });
@@ -77,6 +84,12 @@ function display(b,id){
 }
 function paint(){
  main.replaceChildren(...source.sections.map((s,i)=>display(s,'s'+i)));
+ for(const item of edits.extra||[]){
+  const wrap=el('section','extra');wrap.dataset.extra=item.id;
+  if(item.kind==='text')wrap.append(textBlock('<h2>New section</h2><p>Write here.</p>',item.id));
+  else if(item.kind==='photo'){const im=el('img');im.dataset.img=item.id;im.src=imageURL(edits[item.id]?.url||item.src);im.alt=edits[item.id]?.alt||item.alt||'';wrap.append(im)}
+  if(item.top)main.prepend(wrap);else main.append(wrap)
+ }
  if(page==='fall-22-filmprov-noir'){const f=el('iframe','film');f.title='Filmprov Noir playlist';f.src='https://www.youtube-nocookie.com/embed/videoseries?list=PLayti2SdTKY2YCtxgplntTGslpF4uDFeK';f.loading='lazy';f.allowFullscreen=true;main.append(f)}
 }
 function collection(key){let block={items:source.sections};for(const n of key.slice(1).split('-'))block=block.items[Number(n)];return block.images}
@@ -88,6 +101,6 @@ async function boot(){
  document.title=source.title;paint();
  const latest=await remote;
  if(!latest.error&&latest.edits){version=latest.version;edits=latest.edits;if(Object.keys(edits).length)paint()}
- if(editing){const {start}=await import('/editor.js');start({api,page,main,el,url,paint,imageURL,clean,edits,collection,version,error:latest.error})}
+ if(editing){const {start}=await import('/editor.js?v=2');start({api,page,main,el,url,paint,imageURL,clean,edits,collection,version,bios,photos,error:latest.error})}
 }
 boot().catch(()=>{main.replaceChildren(el('p','loading','This page could not load. Please refresh or email simpsbooking@gmail.com.'))});
