@@ -1,0 +1,93 @@
+const service='https://script.google.com/macros/s/AKfycbw2xj36M3keEnUTwHtgxgbeu-Z878rtFiey88hyT6Xl-2c8S2HN0mol_BqxSME6XlQgdw/exec';
+const $=s=>document.querySelector(s), main=$('#page');
+const slug=location.pathname.replace(/^\/|\/$/g,'').replace(/\.html$/,'')||'index';
+const page=slug==='edit'?'index':slug;
+const editing=slug==='edit'||new URLSearchParams(location.search).has('edit');
+const el=(tag,cls='',text='')=>{let n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n};
+const url=v=>{try{const u=new URL(v,location.origin);if(u.hostname==='www.stanfordimprovisors.com')return u.pathname+u.search+u.hash;return ['https:','mailto:'].includes(u.protocol)?u.href:''}catch{return ''}};
+function imageURL(s){return typeof s==='string'&&(/^(https:\/\/|\/photos\/|data:image\/(webp|jpeg|png);base64,)/i.test(s))?s:''}
+function clean(html){
+ const t=document.createElement('template');t.innerHTML=html;
+ function clone(n){
+  if(n.nodeType===3)return document.createTextNode(n.nodeValue);
+  if(!/^(P|DIV|BR|A|EM|I|B|STRONG|SPAN|H1|H2|H3|UL|OL|LI|U|S|BLOCKQUOTE)$/.test(n.nodeName))return document.createTextNode(n.textContent);
+  let x=el(n.localName);
+  if(n.nodeName==='A'&&n.getAttribute('href')){x.href=url(n.getAttribute('href'));if(n.target==='_blank'){x.target='_blank';x.rel='noopener noreferrer'}}
+  if(n.style.textAlign)x.style.textAlign=n.style.textAlign;
+  if(n.style.textDecoration.includes('underline'))x.style.textDecoration='underline';
+  x.append(...Array.from(n.childNodes,clone));return x
+ }
+ return Array.from(t.content.childNodes,clone)
+}
+async function api(payload){
+ const res=await fetch(service+(payload?'':'?page='+encodeURIComponent(page)),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(20000),...(payload?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...payload,page})}:{})});
+ if(!res.ok)throw Error('Editor service unavailable. Try again.');
+ let d;try{d=await res.json()}catch{throw Error('The editor could not connect to Google. Please reload.')}
+ if(d.error)throw Error(d.error);return d
+}
+$('#menu').onclick=e=>{let b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');b.textContent=b.textContent==='Menu'?'Close':'Menu'};
+document.querySelectorAll('nav a').forEach(a=>{let target=a.pathname.slice(1)||'index';if(target===page||target==='past-shows'&&/^(past-shows-|spr-|fall-|win-)/.test(page))a.setAttribute('aria-current','page')});
+const viewer=$('#viewer');
+function zoom(img){let full=viewer.querySelector('img');full.src=img.src;full.alt=img.alt;viewer.querySelector('div').textContent=img.closest('.grid')?.contains(img)?img.alt:'';viewer.showModal()}
+viewer.onclick=()=>viewer.close();
+function booking(){
+ const form=el('form','booking'), fields=['First Name','Last Name','Email Address','What is your event? Will this be a performance or workshop?','Range of Dates and Times','Location','Estimate of how many attendees','Any other details, questions, or concerns?'];
+ fields.forEach((f,i)=>{let label=el('label','',f+' (required)'),input=el(i===7||i===3?'textarea':'input');if(i===2)input.type='email';input.required=true;input.name='field'+i;input.maxLength=700;label.append(input);form.append(label)});
+ const btn=el('button','primary','Open email draft');form.append(btn);
+ const info=el('small','','Send your draft from your email app or write directly to '),mail=el('a','','simpsbooking@gmail.com');mail.href='mailto:simpsbooking@gmail.com';info.append(mail,'.');form.append(info);
+ form.onsubmit=e=>{e.preventDefault();const body=fields.map((f,i)=>f+'\n'+form.elements['field'+i].value).join('\n\n');location.href=mail.href+'?subject=SImps%20booking%20request&body='+encodeURIComponent(body)};return form
+}
+let photos,source,edits={},version=0;
+function textBlock(value,id){let d=el('div','rich');d.dataset.text=id;d.append(...clean(edits[id]??value));return d}
+function display(b,id){
+ let type=b.type,d=el('div',type);
+ if(type==='section')d=el('section');
+ if(type==='col'){if(!b.w)return document.createDocumentFragment();d.style.setProperty('--w',b.w)}
+ if(b.items){b.items.forEach((child,i)=>d.append(display(child,id+'-'+i)));return d}
+ if(type==='text')return textBlock(b.html,id);
+ if(type==='booking')return booking();
+ if(type==='faq'){b.qs.forEach(([title,content],i)=>{let row=el('details'),key=id+'-q'+i,head=el('summary','',edits[key]??title);head.dataset.plain=key;row.append(head,textBlock(content,id+'-a'+i));d.append(row)});return d}
+ if(!b.images)return d;
+ const reel=type==='strip'||type==='stacked',rack=reel?el('div','track '+type):d;
+ if(reel){d.className='reel';d.append(rack)}
+ let list=b.images;
+ if(type==='grid'||type==='strip'){d.dataset.collection=id;d.dataset.kind=type;list=edits[id+'-list']||list}
+ list.forEach(([src,alt,dims,href],i)=>{
+  const key=id+'-img'+i, change=edits[key]||{},img=el('img');
+  img.dataset.img=key;img.alt=change.alt??alt??'';img.decoding='async';
+  img.loading=i<2&&type==='strip'?'eager':'lazy';
+  if(i===0&&type==='strip')img.fetchPriority='high';
+  const [w,h]=(dims||'').split('x').map(Number);
+  if(w&&h&&!change.url){img.width=w;img.height=h;img.style.setProperty('--natural',w+'px')}
+  img.src=imageURL(change.url)|| (photos[src]?'/'+photos[src]:imageURL(src));
+  if(type==='instagram'){let a=el('a');a.href=url(href||b.url);a.append(img);rack.append(a)}
+  else if(type==='season'){let a=el('a','season '+b.side);a.href=url(b.url);let note=el('div','',edits[key+'-title']??b.title),year=el('span','',note.textContent);year.dataset.plain=key+'-title';note.replaceChildren(year,el('b','','See more'));a.append(img,note);d=a}
+  else if(type==='grid'){let card=el('button');card.type='button';card.append(img,el('span','',img.alt));card.onclick=()=>zoom(img);rack.append(card)}
+  else if(reel){img.onclick=()=>zoom(img);rack.append(img)}
+  else{let box=el(b.url?'a':'button','photo');if(b.url){box.href=url(b.url);box.setAttribute('aria-label',img.alt||b.url.replaceAll('-',' ').slice(1))}else{box.setAttribute('aria-label',img.alt||'View full size');box.onclick=()=>zoom(img)}box.append(img);rack.append(box)}
+ });
+ if(reel&&list.length>1){
+  let pos=0,meter=el('div','meter','1 / '+list.length);
+  function go(n){pos=(n+list.length)%list.length;rack.scrollTo({left:rack.children[pos].offsetLeft});meter.textContent=(pos+1)+' / '+list.length}
+  rack.addEventListener('scrollend',()=>{let nearest=0;for(let i=1;i<list.length;i++)if(Math.abs(rack.scrollLeft-rack.children[i].offsetLeft)<Math.abs(rack.scrollLeft-rack.children[nearest].offsetLeft))nearest=i;pos=nearest;meter.textContent=(pos+1)+' / '+list.length});
+  for(const step of [-1,1]){let b=el('button','arrow '+(step<0?'prev':'next'),step<0?'‹':'›');b.setAttribute('aria-label',step<0?'Previous Slide':'Next Slide');b.onclick=()=>go(pos+step);d.append(b)}
+  if(type==='stacked')d.append(meter);
+ }
+ return d
+}
+function paint(){
+ main.replaceChildren(...source.sections.map((s,i)=>display(s,'s'+i)));
+ if(page==='fall-22-filmprov-noir'){const f=el('iframe','film');f.title='Filmprov Noir playlist';f.src='https://www.youtube-nocookie.com/embed/videoseries?list=PLayti2SdTKY2YCtxgplntTGslpF4uDFeK';f.loading='lazy';f.allowFullscreen=true;main.append(f)}
+}
+function collection(key){let block={items:source.sections};for(const n of key.slice(1).split('-'))block=block.items[Number(n)];return block.images}
+async function boot(){
+ const remote=api().then(x=>x,e=>({error:e.message}));
+ const [pages,map]=await Promise.all(['pages','photos'].map(s=>fetch('/'+s+'.json').then(r=>r.json())));
+ photos=map;source=Object.hasOwn(pages,page)?pages[page]:null;
+ if(!source){main.replaceChildren(el('p','loading','Page not found. Use the menu to return to the site.'));return}
+ document.title=source.title;paint();
+ const latest=await remote;
+ if(!latest.error&&latest.edits){version=latest.version;edits=latest.edits;if(Object.keys(edits).length)paint()}
+ if(editing){const {start}=await import('/editor.js');start({api,page,main,el,url,paint,imageURL,clean,edits,collection,version,error:latest.error})}
+}
+boot().catch(()=>{main.replaceChildren(el('p','loading','This page could not load. Please refresh or email simpsbooking@gmail.com.'))});

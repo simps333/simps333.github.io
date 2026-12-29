@@ -1,0 +1,34 @@
+/* Typography and palette from the Stanford Improvisors site */
+:root {
+  --white-hsl:0,0%,100%;
+  --black-hsl:0,100%,35.09803922%;
+  --accent-hsl:0,100%,0%;
+  --heading-font-font-family:"futura-pt";
+  --heading-font-font-style:normal;
+  --heading-font-font-weight:700;
+  --heading-font-text-transform:none;
+  --heading-font-letter-spacing:0em;
+  --heading-font-line-height:1em;
+  --body-font-font-family:"rooney-sans";
+  --body-font-font-style:normal;
+  --body-font-font-weight:300;
+  --body-font-text-transform:none;
+  --body-font-letter-spacing:.03em;
+  --body-font-line-height:1.8em;
+  --site-title-font-font-family:"futura-pt";
+  --site-title-font-font-style:normal;
+  --site-title-font-font-weight:600;
+  --site-title-font-text-transform:uppercase;
+  --site-title-font-letter-spacing:.09em;
+  --site-title-font-line-height:.8em;
+  --site-title-font-font-size:2.41176471rem;
+  --site-title-font-font-size-value:2.41176471;
+  --site-navigation-font-font-family:"rooney-sans";
+  --site-navigation-font-font-style:normal;
+  --site-navigation-font-font-weight:700;
+  --site-navigation-font-text-transform:uppercase;
+  --site-navigation-font-letter-spacing:0em;
+  --site-navigation-font-line-height:1.8em;
+  --site-navigation-font-font-size:.88235294rem;
+  --site-navigation-font-font-size-value:.88235294;
+}

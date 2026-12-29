@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+*{box-sizing:border-box}
+:root{--red:hsl(var(--black-hsl));--head:var(--heading-font-font-family),Futura,Jost,'Century Gothic',sans-serif;--body:var(--body-font-font-family),Lato,'Trebuchet MS',sans-serif;font-size:17px}
+body{margin:0;color:#363636;font:400 1rem/var(--body-font-line-height) var(--body);letter-spacing:var(--body-font-letter-spacing);overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:transparent;padding:0}
+a{color:hsl(var(--accent-hsl));text-underline-offset:.18em}
+.skip{position:absolute;top:-10rem}.skip:focus{top:0;left:0;background:white;z-index:50}
+header,footer{background:var(--red);color:white}
+header{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:4;padding:1.1vw .9vw;box-shadow:0 10px 16px #86000029;text-transform:uppercase}
+header a,footer a{color:white;text-decoration:none}
+.logo{font:var(--site-title-font-font-weight) clamp(25px,2.88vw,45px)/.84 var(--head);letter-spacing:var(--site-title-font-letter-spacing)}
+nav{display:flex;gap:1.5vw;font-size:var(--site-navigation-font-font-size);font-weight:700;letter-spacing:0;line-height:1.8}
+nav a:hover,nav a[aria-current],footer a:hover{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+#menu{display:none}
+main{min-height:80vh;overflow:clip}
+section{padding:3.3vw .9vw;margin:auto;max-width:2000px}
+.row{display:flex;flex-wrap:wrap;margin:0 -17px}
+.col{width:calc(var(--w)*100%/12);padding:0 17px;min-width:0}
+.col>*+*{margin-top:34px}
+.col>.row{margin-inline:-17px}
+.space{min-height:17px}
+.rich>*:first-child{margin-top:0}.rich>*:last-child{margin-bottom:0}
+p{margin:1em 0}h1,h2,h3,summary{font-family:var(--head);font-weight:var(--heading-font-font-weight);letter-spacing:0;color:#16161d;line-height:1;margin:34px 0}
+h1{font-size:clamp(44px,8.3vw,116px);line-height:.93;color:#121212}
+h2{color:var(--red);font-size:clamp(26px,2.67vw,41px);line-height:.99}
+h3,summary{font-size:1.055rem}
+details{border-top:1px solid #363636}
+details:last-child{border-bottom:1px solid #363636}
+summary{margin:0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:30px 0;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';display:block;width:11px;height:11px;margin:0 6px 4px 20px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg)}
+details .rich{padding:0 2% 30px 0}
+img{display:block;max-width:100%;height:auto;margin:auto}
+.photo{display:block;width:100%;cursor:zoom-in}
+.photo img{width:min(100%,var(--natural,100%))}
+.reel{position:relative}
+.track{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track img{flex:none;scroll-snap-align:start;max-width:none;margin:0;object-fit:contain;cursor:zoom-in}
+.strip img{height:min(49.1vw,985px);width:auto}
+.stacked img{width:100%;height:min(70vw,78vh);background:#111}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:#0003;color:white;font:300 40px/60px var(--body);width:44px}
+.arrow:hover{background:#0008}.next{right:0}.prev{left:0}
+.meter{text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.grid,.instagram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.instagram{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.grid img,.instagram img{aspect-ratio:1;width:100%;object-fit:cover}
+.grid span{display:block;margin-top:7px;text-align:center;font-size:14px}
+.grid button{cursor:zoom-in;align-self:start}
+.season{position:relative;display:flex;align-items:center;justify-content:flex-end;text-decoration:none}
+.season img{width:70%;margin:0}
+.season.left{justify-content:flex-start}
+.season div{width:40%;position:absolute;left:0;background:#000;color:#fff;padding:5%;font:700 clamp(25px,3vw,54px)/1 var(--head)}
+.season.left div{left:auto;right:0}
+.season b,.primary{display:block;background:var(--red);color:white;padding:22px 35px;font:700 16px/1.4 var(--head);text-transform:uppercase;letter-spacing:.12em;width:fit-content;margin-top:20px}
+.season:hover b,.primary:hover{background:#760000}
+footer{text-align:center;padding:24px 10px;margin-top:0}
+#edit{font-size:.78rem;color:#fff;opacity:.86}
+.loading{margin:10vh auto;text-align:center}
+.booking label{display:block;margin:1em 0}
+.booking input,.booking textarea{display:block;border:1px solid #888;background:#fafafa;padding:.65em;width:100%}
+.booking textarea{min-height:110px}.booking small{display:block;line-height:1.5;margin-top:16px}
+.film{border:none;width:100%;aspect-ratio:16/9}
+dialog{border:0;padding:0;max-width:95vw;max-height:96dvh}
+dialog::backdrop{background:#000d}
+#viewer{background:#111;color:white;overflow:hidden;text-align:center}
+#viewer img{max-width:94vw;max-height:86dvh}
+#viewer .close{color:white;position:absolute;right:0;top:0;width:44px;height:44px;font:32px/1 Arial;background:#111b}
+#viewer div:not(:empty){padding:9px}
+@media(max-width:1030px){
+ header{padding:18px 3vw}.logo{font-size:clamp(16px,4.2vw,33px)}
+ #menu{display:block;font-size:14px;padding:3px 0 3px 10px;font-weight:bold}
+ nav{display:none;position:absolute;inset:100% 0 auto;padding:20px 4vw;background:var(--red);text-align:center}
+ #menu[aria-expanded=true]+nav{display:grid;gap:15px;padding-bottom:35px}
+}
+@media(max-width:767px){
+ section{padding:7vw 5vw}.row{display:block;margin:0}.col>.row{margin-inline:0}
+ .col{width:100%;padding:0}.col+.col:not(:empty){margin-top:23px}.col:has(>.space:only-child),.col:empty,.space{display:none}
+ .col>*+*{margin-top:24px}.strip img{height:52vw}.arrow{width:36px;line-height:48px}
+ .instagram,.grid{grid-template-columns:1fr 1fr;gap:16px}
+ .season{display:block}.season img,.season div{width:100%}.season div{position:relative;padding:24px;display:flex;justify-content:space-between;align-items:center}
+ .season b{margin:0;font-size:12px;padding:14px}
+ .booking .row .col{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
