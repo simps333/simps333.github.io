@@ -1,0 +1,26 @@
+/* The Adobe embed is used when active. Keep the same layout width on other hosts. */
+html:not(.wf-active) .logo {
+  font-family: "futura-pt", Jost, "Century Gothic", sans-serif;
+  font-size: clamp(23px,2.85vw,43px);
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: .85;
+  white-space:nowrap;
+  transform-origin:center left;
+}
+html:not(.wf-active) nav {
+  font-family: "rooney-sans",Lato,"Trebuchet MS",sans-serif;
+  font-size:14px;
+  line-height:27px;
+}
+html:not(.wf-active) main {font-weight:400}
+html:not(.wf-active) main :is(h1,h2,h3,summary), html:not(.wf-active) .season div, html:not(.wf-active) .primary {
+  font-family: "futura-pt",Jost,"Century Gothic",sans-serif;
+  font-weight:600;
+}
+html:not(.wf-active) main h1{line-height:.84}
+header{min-height:calc(2.2vw + 31px)}
+@media(min-width:1031px){.logo{max-width:44vw}}
+@media(max-width:1030px){html:not(.wf-active) .logo{font-size:clamp(16px,4.15vw,33px);letter-spacing:.064em}}
+@media(max-width:420px){html:not(.wf-active) .logo{font-size:4.25vw}}
+@media(max-width:600px){.panel:has(.wide){padding:14px}.panel .wide .ql-editor{max-height:36dvh}}

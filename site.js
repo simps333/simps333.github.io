@@ -69,7 +69,7 @@ function display(b,id){
   if(type==='instagram'){let a=el('a');a.href=url(href||b.url);a.append(img);rack.append(a)}
   else if(type==='season'){let a=el('a','season '+b.side);a.href=url(b.url);let note=el('div','',edits[key+'-title']??b.title),year=el('span','',note.textContent);year.dataset.plain=key+'-title';note.replaceChildren(year,el('b','','See more'));a.append(img,note);d=a}
   else if(type==='grid'){img.dataset.bio=bio??bios[photos[src]||src.replace(/^\//,'')]??'';
-  let card=el('button');card.type='button';card.append(img,el('span','',img.alt));card.onclick=()=>zoom(img);rack.append(card)}
+  let card=el('button');card.type='button';card.setAttribute('aria-label',img.alt);card.append(img,el('span','',img.alt));card.onclick=()=>zoom(img);rack.append(card)}
   else if(reel){img.onclick=()=>zoom(img);rack.append(img)}
   else{let box=el(b.url?'a':'button','photo');if(b.url){box.href=url(b.url);box.setAttribute('aria-label',img.alt||b.url.replaceAll('-',' ').slice(1))}else{box.setAttribute('aria-label',img.alt||'View full size');box.onclick=()=>zoom(img)}box.append(img);rack.append(box)}
  });
