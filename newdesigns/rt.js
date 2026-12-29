@@ -1,0 +1,6 @@
+// Small runtime so the canvas designs run as ordinary pages: {{name}} in text, styles and on* attributes reads renderVals().
+class DCLogic{constructor(){this.props={}}setState(u){this.state={...this.state,...(typeof u==='function'?u(this.state):u)};if(!this._q){this._q=1;queueMicrotask(()=>{this._q=0;this._draw&&this._draw()})}}}
+function mount(X){const A=new X({}),R=[],re=/\{\{\s*(\w+)\s*\}\}/g;let V=A.renderVals();const fill=s=>s.replace(re,(_,k)=>V[k]);
+const w=document.createTreeWalker(document.body,5);let n;while(n=w.nextNode()){if(n.nodeType===3){const s=n.data;if(s.includes('{{')&&n.parentNode.tagName!=='SCRIPT'){const t=n;R.push(()=>{const v=fill(s);if(t.data!==v)t.data=v})}continue}
+for(const a of[...n.attributes]){if(!a.value.includes('{{'))continue;const s=a.value,k=(re.exec(s)||[])[1],e=n,m=a.name;re.lastIndex=0;if(m==='ref'){e.removeAttribute(m);V[k](e)}else if(m.startsWith('on')){e.removeAttribute(m);e.addEventListener(m==='onchange'?'input':m.slice(2),x=>V[k]&&V[k](x))}else if(m==='value')R.push(()=>{if(e.value!==V[k])e.value=V[k]});else{let o;R.push(()=>{const v=fill(s);if(v!==o){o=v;e.setAttribute(m,v)}})}}}
+A._draw=()=>{V=A.renderVals();R.forEach(f=>f())};A._draw();A.componentDidMount&&A.componentDidMount();return A}

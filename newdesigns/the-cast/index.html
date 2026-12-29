@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The letters are the cast | Stanford Improvisors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Outfit:wght@400;500;600;700&display=swap">
+<style>body{margin:0;overflow-x:hidden}
+a{color:inherit}a:hover{color:inherit}
+.b{transition:transform .28s cubic-bezier(.3,2.8,.5,1)}.b:hover{transform:scale(1.1,.88)}.b:active{transform:scale(.86,1.16)}.b:focus-visible,.q:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+.sm{min-height:44px;padding:0 18px;border:3px solid;border-radius:22px;background:none;color:inherit;font:600 18px Outfit,sans-serif;cursor:pointer}.gb{min-height:48px;padding:0 18px;border:0;border-radius:24px;background:#0b4a35;color:#d9ffe7;font:700 18px Outfit,sans-serif;cursor:pointer}.q::placeholder{color:inherit;opacity:.62}
+canvas{display:block;width:100%;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.b{transition:none}}</style></head><body>
+<div style="font-family: Outfit, 'Helvetica Neue', Arial, sans-serif; font-size: 22px; line-height: 1.36; overflow: hidden">
+<header style="background: {{ bg }}; color: {{ ink }}; transition: background .25s">
+<div style="padding: 14px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px">
+<h1 style="margin: 0; padding: 8px 0; font-size: 22px; font-weight: 700">Stanford Improvisors</h1>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 26px; font-weight: 600"><a href="#shows" style="padding: 8px 0">Shows</a><a href="#workshop" style="padding: 8px 0">Workshops</a><a href="#hire" style="padding: 8px 0">Hire us</a></nav>
+</div>
+<div style="padding: 0 20px"><canvas ref="{{ refN }}" onPointerMove="{{ mvN }}" onPointerDown="{{ dnN }}" role="img" aria-label="The nineteen letters of Stanford Improvisors, which rearrange themselves into pictures" style="height: clamp(330px, 47vw, 720px)"></canvas></div>
+<div style="padding: 26px 28px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 48px; align-items: end">
+<p aria-live="polite" style="font-family: Unbounded, Outfit, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; min-height: 2.05em; font-size: clamp(32px, 4.3vw, 62px)">{{ line }} {{ tail }}</p>
+<form onSubmit="{{ send }}" style="display: flex; flex-direction: column; gap: 18px">
+<label for="sug" style="font-weight: 600">Give us a suggestion</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><input id="sug" class="q" value="{{ word }}" onChange="{{ type }}" maxlength="24" autocomplete="off" placeholder="a lighthouse" style="flex: 1 1 200px; min-width: 0; min-height: 60px; box-sizing: border-box; padding: 0 24px; border: 4px solid currentColor; border-radius: 30px; background: transparent; color: inherit; font: inherit; font-size: 24px; font-weight: 600"><button type="submit" class="b" style="min-height: 60px; padding: 0 28px; border: 0; border-radius: 30px; background: {{ ink }}; color: {{ bg }}; font: inherit; font-weight: 700; cursor: pointer">Be that</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b sm" onClick="{{ sBoat }}">a boat</button><button type="button" class="b sm" onClick="{{ sHorse }}">a horse</button><button type="button" class="b sm" onClick="{{ sJury }}">jury duty</button><button type="button" class="b sm" onClick="{{ sEx }}">my roommate’s ex</button></div>
+</form>
+</div>
+</header>
+<main>
+<section id="shows" style="background: #3a0f3d; color: #ffb3d1; padding: 72px 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<h2 style="font-family: Unbounded, Outfit, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; font-size: clamp(38px, 5vw, 72px)">We haven’t seen this show either</h2>
+<p style="margin: 0; max-width: 32ch"><strong>[SHOW TITLE]</strong><br>[DATE AND TIME], [VENUE]</p>
+<p style="margin: 0; max-width: 32ch">“oh gosh my face hurts so much from laughing,” said someone who came.</p>
+<a class="b" href="https://linktr.ee/stanfordimprov" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 26px; border: 0; border-radius: 30px; background: #ffb3d1; color: #3a0f3d; font-family: inherit; font-size: 22px; font-weight: 700; text-decoration: none; cursor: pointer">Get show dates</a>
+</div>
+<div><canvas ref="{{ refS }}" onPointerMove="{{ mvS }}" onPointerDown="{{ dnS }}" role="img" aria-label="Letters acting on a stage while other letters watch" style="height: clamp(290px, 34vw, 500px)"></canvas></div>
+</div>
+</section>
+<section id="workshop" style="background: #8fe3b0; color: #0b4a35; padding: 72px 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; align-items: center">
+<div><canvas ref="{{ refC }}" onPointerMove="{{ mvC }}" onPointerDown="{{ dnC }}" role="img" aria-label="Letters standing in a circle, passing a jump from one to the next" style="height: clamp(290px, 34vw, 500px)"></canvas>
+<p aria-live="polite" style="margin: 16px 0; text-align: center; font-weight: 700; font-size: 24px">{{ call }}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><button type="button" class="b gb" onClick="{{ whoosh }}">Whoosh</button><button type="button" class="b gb" onClick="{{ bong }}">Bong!</button><button type="button" class="b gb" onClick="{{ over1 }}">Overpass</button><button type="button" class="b gb" onClick="{{ mono }}">Monorail</button><button type="button" class="b gb" onClick="{{ freeka }}">Freeka</button></div></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<h2 style="font-family: Unbounded, Outfit, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; font-size: clamp(38px, 5vw, 72px)">Get in the circle</h2>
+<p style="margin: 0; max-width: 34ch">We warm up in a circle like this at Improv Time, our weekly workshop. You’d be one of the letters.</p>
+<p style="margin: 0; max-width: 34ch">You can take it for Stanford credit. Last quarter it met Sundays at 11:30 in the d.school.</p>
+<a class="b" href="https://linktr.ee/stanfordimprov" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 26px; border: 0; border-radius: 30px; background: #0b4a35; color: #d9ffe7; font-family: inherit; font-size: 22px; font-weight: 700; text-decoration: none; cursor: pointer">Sign up</a>
+</div>
+</div>
+</section>
+<section id="hire" style="background: {{ hbg }}; color: {{ hink }}; padding: 72px 28px; transition: background .25s">
+<h2 aria-live="polite" style="font-family: Unbounded, Outfit, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; margin: 0; text-wrap: balance; font-size: clamp(38px, 6vw, 88px); min-height: 2.05em">{{ hHead }}</h2>
+<div style="margin: 12px 0 24px"><canvas ref="{{ refM }}" onPointerMove="{{ mvM }}" onPointerDown="{{ dnM }}" role="img" aria-label="Letters slumped around a conference table" style="height: clamp(300px, 44vw, 640px)"></canvas></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 56px; align-items: center">
+<div><button type="button" class="b" onClick="{{ wake }}" style="min-height: 84px; padding: 0 44px; border: 0; border-radius: 42px; background: {{ hink }}; color: {{ hbg }}; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -0.03em; cursor: pointer">{{ hBtn }}</button></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px"><p style="margin: 0; max-width: 40ch">Book a show for your event, or a 90-minute workshop where your team learns to build on each other’s ideas. We travel anywhere in the Bay Area.</p><a class="b" href="mailto:simpsbooking@gmail.com?subject=Hiring%20the%20Stanford%20Improvisors" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 26px; border: 4px solid currentColor; border-radius: 30px; font-weight: 700; text-decoration: none">Hire us</a></div>
+</div>
+</section>
+</main>
+<footer data-x style="background: #210a2b; color: #ffffff; padding: 28px 28px 36px; display: flex; flex-wrap: wrap; gap: 0 30px; font-size: 19px; font-weight: 500">
+<a href="../" style="padding: 10px 0">All the designs</a>
+<a href="/index.html" style="padding: 10px 0">This year’s cast</a><a href="/alumni.html" style="padding: 10px 0">Everyone since 1991</a><a href="https://www.instagram.com/stanfordimprov" style="padding: 10px 0">@stanfordimprov</a><a href="mailto:simpsbooking@gmail.com" style="padding: 10px 0">simpsbooking@gmail.com</a>
+</footer>
+</div>
+<script src="../rt.js"></script><script>
+const N = 'STANFORDIMPROVISORS';
+const F = {
+boat: { 7: [500, 392, 150, 540, 90], 8: [500, 205, 26, 250, 0], 2: [612, 205, 190, 210, 0], 14: [800, 300, 24, 190, 62], 0: [170, 505, 60, 210, 90], 15: [500, 512, 60, 210, 90], 18: [830, 505, 60, 210, 90], 9: [335, 512, 110, 44, 0], 3: [665, 512, 110, 44, 0], 5: [890, 95, 130, 130, 0], 12: [215, 85, 150, 54, 0], 16: [300, 62, 100, 44, 0], 13: [105, 190, 66, 28, 0], 10: [532, 52, 56, 56, 0], 6: [300, 262, 62, 96, -6], 11: [378, 262, 62, 96, 5], 17: [448, 268, 54, 84, -4], 1: [235, 270, 54, 82, 8], 4: [700, 275, 54, 80, -10] },
+car: { 5: [285, 440, 160, 160, 0], 16: [725, 440, 160, 160, 0], 7: [500, 212, 170, 430, -90], 1: [195, 345, 98, 110, 0], 2: [297, 345, 98, 110, 0], 3: [399, 345, 98, 110, 0], 4: [501, 345, 98, 110, 0], 9: [603, 345, 98, 110, 0], 10: [705, 345, 98, 110, 0], 11: [807, 345, 98, 110, 0], 12: [890, 335, 52, 62, 0], 0: [110, 395, 34, 42, 0], 15: [68, 340, 48, 60, 10], 18: [30, 265, 60, 80, 20], 8: [500, 536, 16, 960, 90], 14: [668, 88, 12, 120, 18], 6: [420, 82, 66, 92, -8], 17: [512, 78, 66, 92, 9], 13: [880, 110, 80, 32, 0] },
+horse: { 9: [470, 365, 430, 250, 0], 8: [712, 235, 74, 220, 28], 10: [800, 130, 92, 170, 105], 18: [225, 335, 56, 180, 12], 13: [742, 68, 64, 46, 10], 2: [450, 188, 130, 120, 0], 5: [450, 86, 78, 78, 0], 12: [120, 110, 130, 130, 0] },
+house: { 2: [500, 130, 560, 210, 0], 8: [290, 360, 46, 250, 0], 14: [710, 360, 46, 250, 0], 7: [500, 405, 96, 160, 0], 5: [392, 330, 92, 92, 0], 12: [608, 330, 92, 92, 0], 4: [672, 66, 60, 120, 0], 10: [880, 350, 120, 270, 0], 1: [120, 415, 100, 140, 0], 0: [735, 20, 50, 40, 20], 16: [130, 90, 120, 120, 0] },
+face: { 5: [355, 200, 150, 150, 0], 12: [645, 200, 150, 150, 0], 8: [355, 82, 28, 170, 78], 14: [645, 82, 28, 170, 104], 2: [500, 285, 100, 130, 0], 7: [500, 418, 112, 320, 90], 9: [500, 40, 230, 52, 0], 0: [330, 40, 80, 50, -20], 15: [670, 40, 80, 50, 20], 10: [845, 250, 84, 140, 0], 6: [155, 250, 84, 140, 0] },
+show: { 14: [500, 20, 24, 820, 90], 0: [130, 190, 110, 330, 0], 15: [870, 190, 110, 330, 0], 8: [500, 350, 34, 640, 90], 9: [410, 260, 120, 130, -4], 6: [600, 252, 110, 146, 8] },
+meet: { 1: [500, 372, 860, 330, 0] },
+circle: {}, name: {}, party: {}
+};
+const HUES = [['#ff5a36', '#210a2b'], ['#22c7a9', '#0c1d4f'], ['#ffc42e', '#7a1049'], ['#b79bff', '#1c2408'], ['#ff9cc7', '#0d3a34'], ['#2946e8', '#ffe45c']];
+const PICS = ['boat', 'horse', 'car', 'house', 'face'], IS = { boat: 'a boat', horse: 'a horse', car: 'a car', house: 'a house', face: 'a face' };
+const KNOW = [[/boat|ship|sail|sea|ocean|yacht/i, 'boat'], [/horse|pony|cowboy|dog|cow|animal/i, 'horse'], [/car|truck|taxi|uber|drive|road/i, 'car'], [/house|home|barn|room|farm/i, 'house'], [/face|man|woman|guy|mom|dad|boss|ex\b/i, 'face']];
+const TWEAK = ['(sort of)', '(from the side)', '(we tried)', '(seen from far away)'];
+const mod = (a, n) => ((a % n) + n) % n;
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+class Troupe {
+constructor(cv, pose) { this.cv = cv; this.pose = pose; this.ord = [...N].map((_, i) => i); this.at = 0; this.w = 0; this.seen = false; this.l = null; this.beat = -1; }
+place(W, H) {
+const p = F[this.pose], out = [], k = Math.min(W / 1000, H / 565), ox = (W - 1000 * k) / 2, oy = (H - 560 * k) / 2 + 4 * k;
+const put = (i, x, y, w, h, r) => { out[i] = { x: ox + x * k, y: oy + y * k, w: w * k, h: h * k, r: r * Math.PI / 180 }; };
+if (this.pose === 'name') {
+const rows = W < 620 ? ['STAN', 'FORD', 'IMPRO', 'VISORS'] : ['STANFORD', 'IMPROVISORS'], g = Math.max(5, W * 0.008), hh = (H - g * (rows.length + 1)) / rows.length; let n = 0;
+rows.forEach((t, j) => { const u = [...t].map((c) => c === 'I' ? 0.42 : c === 'M' ? 1.2 : 1), s = u.reduce((a, c) => a + c, 0), room = W - g * (t.length + 1); let x = g; u.forEach((v) => { const w = room * v / s; out[n++] = { x: x + w / 2, y: g + hh / 2 + j * (hh + g), w: w, h: hh, r: 0 }; x += w + g; }); });
+return out;
+}
+if (this.pose === 'circle') { this.ord.forEach((i, s) => { const a = s / 19 * Math.PI * 2 - Math.PI / 2; put(i, 500 + 425 * Math.cos(a), 280 + 225 * Math.sin(a), N[i] === 'I' ? 34 : 78, 88, 0); }); return out; }
+if (this.pose === 'party') { [...N].forEach((_, i) => put(i, 80 + (i % 7) * 140 + (i > 6 && i < 14 ? 20 : 0), 178 + Math.floor(i / 7) * 150, N[i] === 'I' ? 50 : 112, 128, (i * 47) % 50 - 25)); return out; }
+const rest = [...N].map((_, i) => i).filter((i) => !p[i]);
+Object.keys(p).forEach((i) => put(+i, ...p[i]));
+if (this.pose === 'meet') rest.forEach((i, j) => { const up = j < 10, z = N[i] === 'I' ? 34 : 78; if (up) put(i, 100 + j * 89, 158, z, 100, (j % 3 ? 1 : -1) * (74 + (j * 13) % 26)); else { const m = j - 10; put(i, m < 4 ? 70 + m * 88 : 666 + (m - 4) * 88, 492, z, 96, (m % 2 ? 1 : -1) * (64 + m * 5)); } });
+else if (this.pose === 'show') rest.forEach((i, j) => put(i, 70 + j * (860 / (rest.length - 1)), j % 2 ? 488 : 460, N[i] === 'I' ? 34 : 74, 88, (j * 29) % 14 - 7));
+else rest.forEach((i, j) => put(i, 60 + j * (880 / Math.max(1, rest.length - 1)), 526, N[i] === 'I' ? 16 : 40, 48, 0));
+return out;
+}
+go(pose) { if (pose !== this.pose) { this.pose = pose; this.t = performance.now(); if (this.l) this.l.forEach((q) => { q.vy -= 5 + Math.random() * 12; q.vx += (Math.random() - 0.5) * 16; q.vr += (Math.random() - 0.5) * 0.3; }); } }
+hop(i, f) { const q = this.l && this.l[i]; if (q) { q.vy -= 13 * f; q.vh += q.h * 0.09 * f; q.vw -= q.w * 0.06 * f; q.vr += (Math.random() - 0.5) * 0.16 * f; } }
+draw(n, still, ink, glyph) {
+const cv = this.cv, r = cv.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return;
+const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!W) return;
+if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+const T = this.place(W, H), c = cv.getContext('2d');
+if (!this.l) this.l = T.map((t) => still ? { ...t, vx: 0, vy: 0, vw: 0, vh: 0, vr: 0 } : { x: Math.random() * W, y: -Math.random() * H - 60, w: t.w, h: t.h, r: (Math.random() - 0.5) * 5, vx: 0, vy: 0, vw: 0, vh: 0, vr: 0 });
+c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = ink;
+this.l.forEach((q, i) => {
+const t = T[i]; let ty = t.y, tx = t.x, tr = t.r, tw = t.w, th = t.h;
+if (!still) {
+const u = Math.min(1, W / 900);
+if (this.pose === 'party') { const o = Math.abs(Math.sin(n / 210 + i * 1.3)); ty -= o * 74 * u; th *= 0.82 + o * 0.34; tr += Math.sin(n / 260 + i) * 0.4; }
+else if (this.pose === 'meet') { if (i !== 1) th *= 1 + Math.sin(n / 1100 + i) * 0.05; }
+else if (this.pose === 'show' && (i === 9 || i === 6)) { ty -= Math.abs(Math.sin(n / 330 + (i === 6 ? 1.5 : 0))) * 34 * u; tr += Math.sin(n / 330 + i) * 0.16; }
+else if (this.pose === 'boat') { ty += Math.sin(n / 640 + t.x / W * 3) * 9 * u; }
+else if (this.pose === 'horse' && [9, 8, 10, 13, 2, 5, 18].includes(i)) { ty -= Math.abs(Math.sin(n / 230)) * 26 * u; tr += Math.sin(n / 230) * 0.03; }
+else if (this.pose === 'car' && ![5, 16, 8].includes(i)) ty += Math.sin(n / 60 + i) * 1.6;
+else if (this.pose === 'face' && (i === 5 || i === 12)) th *= Math.sin(n / 900) > 0.985 ? 0.12 : 1;
+else { ty += Math.sin(n / 480 + i * 0.9) * 3 * u; th *= 1 + Math.sin(n / 480 + i * 0.9) * 0.018; }
+}
+if (still && !q.held) { q.x = tx; q.y = ty; q.w = tw; q.h = th; q.r = tr; }
+else {
+const s = 0.085, m = 0.79;
+if (!q.held) { q.vx = (q.vx + (tx - q.x) * s) * m; q.vy = (q.vy + (ty - q.y) * s) * m; q.x += q.vx; q.y += q.vy; }
+q.vw = (q.vw + (tw - q.w) * 0.12) * 0.74; q.vh = (q.vh + (th - q.h) * 0.12) * 0.74; q.vr = (q.vr + (tr - q.r) * 0.09) * 0.8; q.w += q.vw; q.h += q.vh; q.r += q.vr;
+}
+const v = Math.min(0.45, Math.hypot(q.vx, q.vy) / 90), a = Math.atan2(q.vy, q.vx), g = glyph(c, N[i]);
+c.setTransform(d, 0, 0, d, q.x * d, q.y * d);
+if (v > 0.02 && !still) { c.rotate(a); c.scale(1 + v, 1 - v * 0.7); c.rotate(-a); }
+c.rotate(q.r); c.scale(Math.max(1, q.w) / g.w, Math.max(1, q.h) / g.h); c.fillText(N[i], g.l - g.w / 2, g.a - g.h / 2);
+});
+}
+under(x, y) { for (let i = 18; i >= 0; i--) { const q = this.l && this.l[i]; if (!q) continue; const dx = x - q.x, dy = y - q.y, c = Math.cos(-q.r), s = Math.sin(-q.r), u = dx * c - dy * s, v = dx * s + dy * c; if (Math.abs(u) < Math.max(14, q.w / 2) && Math.abs(v) < Math.max(14, q.h / 2)) return i; } return -1; }
+}
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { hue: 0, line: 'We can be anything you want', tail: '', word: '', awake: false, call: 'Whoosh' };
+this.refs4 = {}; this.r = {};
+['name', 'show', 'circle', 'meet'].forEach((k) => { this.r[k] = (el) => { this.refs4[k] = el; }; });
+this.dir = 1; this.spot = 0; this.step = 1;
+}
+componentDidMount() {
+this.rm = matchMedia('(prefers-reduced-motion: reduce)'); this.fit = {}; this.tr = {};
+Object.keys(this.refs4).forEach((k) => { if (this.refs4[k]) this.tr[k] = new Troupe(this.refs4[k], k); });
+const go = () => { this.fit = {}; this.ok = true; };
+if (document.fonts && document.fonts.load) { document.fonts.load('900 200px Unbounded').then(go, go); setTimeout(go, 1500); } else go();
+this.auto = setInterval(() => { if (!this.used && !this.rm.matches && this.refs4.name && this.refs4.name.getBoundingClientRect().bottom > 0) { this.n = (this.n || 0) + 1; const s = [...PICS, 'name'][(this.n - 1) % 6]; if (s === 'name') this.home(); else this.be(s, IS[s], ''); } }, 4200);
+const loop = (n) => { this.raf = requestAnimationFrame(loop); if (!this.ok) return; const s = this.rm.matches, g = (c, h) => this.glyph(c, h), t = this.tr;
+if (t.circle && !s && n - (this.wt || 0) > 210) { this.wt = n; this.spot = mod(this.spot + this.dir * this.step, 19); this.step = 1; t.circle.hop(t.circle.ord[this.spot], 1.25); }
+if (t.name) t.name.draw(n, s, HUES[this.state.hue][1], g); if (t.show) t.show.draw(n, s, '#ffb3d1', g); if (t.circle) t.circle.draw(n, s, '#0b4a35', g); if (t.meet) t.meet.draw(n, s, this.state.awake ? '#d11f4a' : '#4c5468', g); };
+this.raf = requestAnimationFrame(loop);
+this.lift = () => { if (this.hold) { this.hold.q.held = false; this.hold = null; } };
+addEventListener('pointerup', this.lift); addEventListener('pointercancel', this.lift);
+}
+componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.auto); removeEventListener('pointerup', this.lift); removeEventListener('pointercancel', this.lift); }
+glyph(c, h) {
+if (c.font !== this.fn) { c.font = '900 200px Unbounded, Outfit, Arial Black, sans-serif'; }
+if (!this.fit[h]) { const m = c.measureText(h); this.fit[h] = { l: m.actualBoundingBoxLeft, a: m.actualBoundingBoxAscent, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; }
+return this.fit[h];
+}
+be(pose, word, tail) { if (this.tr.name) this.tr.name.go(pose); this.setState((s) => ({ hue: (s.hue + 1) % HUES.length, line: 'This is ' + word, tail: tail })); }
+home() { if (this.tr.name) this.tr.name.go('name'); this.setState((s) => ({ hue: (s.hue + 1) % HUES.length, line: 'We can be anything you want', tail: '' })); }
+say(w) { this.used = true; w = w.trim(); if (!w) return this.home(); const k = KNOW.find((x) => x[0].test(w)), cur = this.tr.name && this.tr.name.pose; this.be(k ? k[1] : pick(PICS.filter((x) => x !== cur)), w, k ? '' : pick(TWEAK)); }
+pos(e) { const r = e.currentTarget.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+over(k, e) {
+const t = this.tr[k], p = this.pos(e); if (!t || !t.l) return;
+if (this.hold && this.hold.t === t) { const q = this.hold.q; q.vx = p[0] - q.x; q.vy = p[1] - q.y; q.x = p[0]; q.y = p[1]; return; }
+const i = t.under(p[0], p[1]); if (i >= 0 && i !== t.last) t.hop(i, 1.1); t.last = i;
+}
+down(k, e) { const t = this.tr[k], p = this.pos(e); if (!t) return; if (k === 'name') this.used = true; const i = t.under(p[0], p[1]); if (i >= 0) { t.l[i].held = true; this.hold = { t: t, q: t.l[i] }; if (e.pointerType === 'mouse') e.currentTarget.setPointerCapture(e.pointerId); } }
+renderVals() {
+const s = this.state, v = {
+bg: HUES[s.hue][0], ink: HUES[s.hue][1], line: s.line, tail: s.tail, word: s.word, call: s.call,
+type: (e) => { this.used = true; this.setState({ word: e.target.value }); }, send: (e) => { e.preventDefault(); this.say(s.word); },
+sBoat: () => this.say('a boat'), sHorse: () => this.say('a horse'), sJury: () => this.say('jury duty'), sEx: () => this.say('my roommate’s ex'),
+whoosh: () => { this.step = 1; this.dir = this.dir || 1; this.tr.circle.hop(this.tr.circle.ord[mod(this.spot + this.dir, 19)], 2.2); this.setState({ call: 'Whoosh!' }); },
+bong: () => { this.dir = -this.dir; this.setState({ call: 'Bong! It goes the other way now' }); },
+over1: () => { this.step = 5; this.setState({ call: 'Overpass! It skips a few people' }); },
+mono: () => { const t = this.tr.circle; t.ord.forEach((i, j) => setTimeout(() => { t.hop(i, 1.7); if (t.l) t.l[i].vr += 0.9; }, j * 55)); this.setState({ call: 'Monorail! It goes past everybody' }); },
+freeka: () => { const t = this.tr.circle, a = t.ord; for (let i = 18; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } this.setState({ call: 'Freeka! Everybody switches places' }); },
+hbg: s.awake ? '#ffe14a' : '#c9cfda', hink: s.awake ? '#4d0a22' : '#262c3b', hHead: s.awake ? 'Your meeting, twenty minutes later' : 'Your 2 o’clock meeting', hBtn: s.awake ? 'Put them back' : 'Send us in',
+wake: () => { this.tr.meet.go(s.awake ? 'meet' : 'party'); this.setState({ awake: !s.awake }); }
+};
+[['name', 'N'], ['show', 'S'], ['circle', 'C'], ['meet', 'M']].forEach(([k, l]) => { v['ref' + l] = this.r[k]; v['mv' + l] = (e) => this.over(k, e); v['dn' + l] = (e) => this.down(k, e); });
+return v;
+}
+}
+mount(Component);
+</script></body></html>

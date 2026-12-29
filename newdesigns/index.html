@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>New designs | Stanford Improvisors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap"><link rel="stylesheet" href="nd.css">
+<style>body{font-family:Figtree,Arial,sans-serif;font-weight:500;background:#fff;color:#111}header{padding:30px 28px 26px}h1{font-size:clamp(40px,6vw,84px);font-weight:900;letter-spacing:-.05em;line-height:.95;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr))}.d{display:flex;flex-direction:column;padding:24px 28px 30px;text-decoration:none;background:var(--b);color:var(--i)}.v{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--i);transition:transform .35s cubic-bezier(.3,2.2,.5,1);transform-origin:50% 100%}.d:hover .v,.d:focus-visible .v{transform:scale(1.03,1.05)}.d:active .v{transform:scale(1.04,.94)}.v iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+h2{font-size:clamp(34px,4vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:22px 0 8px}.d p{max-width:42ch}</style></head><body>
+<header><h1>New designs</h1><p style="max-width:46ch">Here are six ways the SImps website could look. They all work, so click around. We still need to fill in the show titles, dates and venues.</p></header>
+<main class="g">
+<a class="d" href="point-and-shout/" style="--b:#e2452b;--i:#fff"><div class="v"></div><h2>J. Point and shout</h2><p>It’s the game where you point at something and call it the wrong name. You can throw things too.</p></a>
+<a class="d" href="the-cast/" style="--b:#22c7a9;--i:#0c1d4f"><div class="v"></div><h2>K. The letters are the cast</h2><p>Give the letters in our name a suggestion and they’ll act it out.</p></a>
+<a class="d" href="yes-and/" style="--b:#ffd23e;--i:#1b2a6b"><div class="v"></div><h2>L. Yes, and</h2><p>The page adds something every time you say yes, and drops everything when you say no.</p></a>
+<a class="d" href="freeze/" style="--b:#a9dcff;--i:#15151a"><div class="v"></div><h2>M. Freeze!</h2><p>Freeze the scene, then bend somebody or tap them out.</p></a>
+<a class="d" href="one-line/" style="--b:#ff9cc0;--i:#12361f"><div class="v"></div><h2>N. Give us a line</h2><p>Draw a line and it turns into a character who follows you down the page.</p></a>
+<a class="d" href="new-choice/" style="--b:#b9f227;--i:#1c1c1c"><div class="v"></div><h2>O. New choice!</h2><p>Every time you ring the bell, the website has to come up with something else.</p></a>
+</main>
+<script>const V=[...document.querySelectorAll('.v')],Z=()=>V.forEach(v=>{const f=v.firstChild;if(f)f.style.transform=`scale(${v.clientWidth/1280})`});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.firstChild){const f=document.createElement('iframe');f.src=v.parentNode.getAttribute('href');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');v.append(f);Z()}else if(!e.isIntersecting)v.replaceChildren()}),{rootMargin:'120px'});V.forEach(v=>io.observe(v));addEventListener('resize',Z)</script></body></html>
