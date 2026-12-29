@@ -1,0 +1,65 @@
+name: Archive SImps photos
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/photos.yml']
+permissions:
+  contents: write
+concurrency: import-photos
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save web-sized copies of public SImps photos
+        run: |
+          python -m pip install 'Pillow>=11.3,<14'
+          python - <<'PY'
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image,ImageOps
+          import json,hashlib,io,time,urllib.request,urllib.parse
+          sizes={}
+          def scan(node):
+              if isinstance(node,list):
+                  for item in node: scan(item)
+              if isinstance(node,dict):
+                  for url,*_ in node.get('images',[]):
+                      assert url.startswith('https://images.squarespace-cdn.com/content/v1/5c4127601aef1dea3497ef56/')
+                      w={'strip':2000,'instagram':500,'grid':1000}.get(node.get('type'),1500)
+                      sizes[url]=max(sizes.get(url,0),w)
+                  for val in node.values(): scan(val)
+          scan(json.loads(Path('pages.json').read_text()))
+          Path('photos').mkdir(exist_ok=True)
+          def save(url):
+              dest=Path('photos')/(hashlib.sha256(url.encode()).hexdigest()[:20]+'.webp')
+              if dest.is_file(): return str(dest)
+              link=urllib.parse.quote(url,safe=':/%+,-._~()')
+              for n in range(3):
+                  try:
+                      req=urllib.request.Request(link+'?format='+str(sizes[url] if n<2 else 1000)+'w',headers={'User-Agent':'StanfordImprovisorsPhotoMigration/1.0'})
+                      with urllib.request.urlopen(req,timeout=16) as res: buf=res.read(22000000)
+                      pic=ImageOps.exif_transpose(Image.open(io.BytesIO(buf)))
+                      pic.thumbnail((sizes[url],2000))
+                      pic.info.clear()
+                      pic.save(dest,'WEBP',quality=84,method=3)
+                      return str(dest)
+                  except Exception as err:
+                      if n==2: print('Missing',dest,err,flush=True)
+                      else: time.sleep(2+n*4)
+          print('Importing',len(sizes),'photos',flush=True)
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              refs={u:p for u,p in zip(sizes,pool.map(save,sizes)) if p}
+          print('Archived',len(refs),'of',len(sizes),flush=True)
+          if not refs: raise RuntimeError('Could not archive any images')
+          Path('photos.json').write_text(json.dumps(refs,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add photos photos.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve the Stanford Improvisors photo archive'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
