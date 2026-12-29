@@ -4,7 +4,7 @@ Preview at [simps333.github.io/new/](https://simps333.github.io/new/). Changes t
 
 ## Art direction
 
-The front page is a campus show poster. Keep the big lettering a little crooked, the audience close to the performers, and the faces easy to read. The line drawing on the top left is the small version of the identity. The large title and ensemble photograph belong together on a poster, a program cover or a T-shirt.
+The front page is a campus show poster. Keep the big lettering a little crooked, the audience close to the performers, and the faces easy to read. The chair on the top left is the small version of the identity. It uses the vector shapes from the circle logo in the merch files. The large title and ensemble photograph belong together on a poster, a program cover or a T-shirt.
 
 | Role | Color |
 | --- | --- |

@@ -44,10 +44,12 @@ function zoom(img){let full=viewer.querySelector('img');full.src=img.src;full.al
 viewer.onclick=()=>viewer.close();
 function booking(){
  const form=el('form','booking'), fields=['First Name','Last Name','Email Address','What is your event? Will this be a performance or workshop?','Range of Dates and Times','Location','Estimate of how many attendees','Any other details, questions, or concerns?'];
- fields.forEach((f,i)=>{let label=el('label','',f+' (required)'),input=el(i===7||i===3?'textarea':'input');if(i===2)input.type='email';input.required=true;input.name='field'+i;input.maxLength=700;label.append(input);form.append(label)});
- const btn=el('button','primary','Open email draft');form.append(btn);
- const info=el('small','','Send your draft from your email app or write directly to '),mail=el('a','','simpsbooking@gmail.com');mail.href='mailto:simpsbooking@gmail.com';info.append(mail,'.');form.append(info);
- form.onsubmit=e=>{e.preventDefault();const body=fields.map((f,i)=>f+'\n'+form.elements['field'+i].value).join('\n\n');location.href=mail.href+'?subject=SImps%20booking%20request&body='+encodeURIComponent(body)};return form
+ fields.forEach((f,i)=>{let label=el('label','',f+(i===7?' (optional)':' (required)')),input=el(i===7||i===3?'textarea':'input');if(i===2)input.type='email';input.required=i!==7;input.name='field'+i;input.maxLength=700;label.append(input);form.append(label)});
+ const btn=el('button','primary','Open email draft'),copy=el('button','copyit','Copy request');copy.type='button';form.append(btn,copy);
+ const text=()=>fields.map((f,i)=>f+'\n'+(form.elements['field'+i].value||'None')).join('\n\n');
+ copy.onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(text());copy.textContent='Copied. Paste it into an email to us.'}catch{copy.textContent='Copying is blocked here. Use the email draft.'}};
+ const info=el('small','','No email app on this computer? Copy your request and send it to '),mail=el('a','','simpsbooking@gmail.com');mail.href='mailto:simpsbooking@gmail.com';info.append(mail,'.');form.append(info);
+ form.onsubmit=e=>{e.preventDefault();const body=text();location.href=mail.href+'?subject=SImps%20booking%20request&body='+encodeURIComponent(body)};return form
 }
 let photos,source,edits={},version=0;
 function textBlock(value,id){let d=el('div','rich');d.dataset.text=id;d.append(...clean(edits[id]??value));return d}
@@ -109,6 +111,7 @@ if(home){
 function refresh(){
  if(!home){
   paint();
+  if(page==='hire-us'){const h=main.querySelector('h1');if(h?.textContent.trim()==='Hire Us')h.textContent='Book us';document.title='Book us — The SImps'}
   const back=el('a','back','← Back to the SImps');back.href='./';
   if(/^(fall-|win-|spr-)/.test(page)){back.textContent='← All seasons';back.href='?page=past-shows'}
   main.append(back);
